@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compass · Gestión clínica</title>
+    <link rel="icon" href="./assets/compass-icon.png" />
+    <link rel="stylesheet" href="./styles.css?v=20260625-0022" />
+  </head>
+  <body class="auth-locked">
+    <section class="login-screen" id="login-screen" aria-label="Acceso a la aplicación">
+      <div class="login-card">
+        <div class="brand login-brand">
+          <img class="brand-logo-main" src="./assets/compass-logo-main.png" alt="Compass · Orienta, acompaña, avanza" />
+          <span>Acceso protegido</span>
+        </div>
+        <div>
+          <p class="eyebrow">Inicio de sesión</p>
+          <h1>Entrar a la aplicación</h1>
+          <p class="muted">Introduce tu usuario y contraseña para acceder a los datos del centro.</p>
+        </div>
+        <form id="login-form" class="login-form">
+          <label>
+            Usuario
+            <input id="login-username" type="text" autocomplete="username" placeholder="Usuario" />
+          </label>
+          <label>
+            Contraseña
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Contraseña" />
+          </label>
+          <p class="login-error" id="login-error" role="alert" hidden>Usuario o contraseña incorrectos.</p>
+          <button class="primary-button" type="submit">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">
+            <img src="./assets/compass-icon.png" alt="" />
+          </div>
+          <div>
+            <strong>Compass</strong>
+            <span>Orienta · Acompaña · Avanza</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Secciones principales">
+          <button class="nav-item active" data-section="dashboard">Inicio</button>
+
+          <div class="nav-group">
+            <span class="nav-group-title">Administración</span>
+            <button class="nav-item" data-section="clinicas">Sedes</button>
+            <button class="nav-item" data-section="facturas">Facturas</button>
+            <button class="nav-item" data-section="contabilidad">Contabilidad</button>
+          </div>
+
+          <div class="nav-group">
+            <span class="nav-group-title">Usuarios</span>
+            <button class="nav-item" data-section="clientes">Clientes</button>
+            <button class="nav-item" data-section="pacientes">Pacientes</button>
+            <button class="nav-item" data-section="otros-contactos">Otros contactos</button>
+          </div>
+
+          <div class="nav-group">
+            <span class="nav-group-title">Centro</span>
+            <button class="nav-item" data-section="servicios">Servicios y tarifas</button>
+            <button class="nav-item" data-section="sesiones">Sesiones</button>
+            <button class="nav-item" data-section="objetivos">Objetivos</button>
+            <button class="nav-item" data-section="documentos">Documentos</button>
+          </div>
+
+          <div class="nav-group">
+            <span class="nav-group-title">Herramientas</span>
+            <button class="nav-item" data-section="google-calendar">Google Calendar</button>
+            <button class="nav-item" data-section="ia">Asistente IA</button>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Compass</p>
+            <h1 id="page-title">Inicio</h1>
+          </div>
+          <div class="topbar-actions">
+            <input id="global-search" type="search" placeholder="Buscar cliente, paciente o factura…" />
+            <button class="primary-button" id="new-record-button">Nuevo registro</button>
+            <div class="session-chip" id="session-chip" hidden>
+              <button type="button" class="session-user-button" id="session-user-button" title="Abrir mi ficha">
+                <span id="session-user-name">Usuario</span>
+              </button>
+              <button type="button" id="logout-button">Salir</button>
+            </div>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active">
+          <div class="workspace-grid">
+            <button class="workspace-card admin-card" data-section="clientes">
+              <span class="workspace-kicker">Bloque 1</span>
+              <strong>Usuarios</strong>
+              <small>Clientes, pacientes y otros contactos relacionados.</small>
+            </button>
+            <button class="workspace-card clinical-card" data-section="facturas">
+              <span class="workspace-kicker">Bloque 2</span>
+              <strong>Administración</strong>
+              <small>Facturas, pagos pendientes y contabilidad.</small>
+            </button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card warning clickable-card" role="button" tabindex="0" data-pending-list="facturas-pendientes">
+              <span>Facturas pendientes</span>
+              <strong id="metric-pendientes">0</strong>
+            </article>
+            <article class="metric-card warning clickable-card" role="button" tabindex="0" data-pending-list="lopd">
+              <span>LOPD pendiente</span>
+              <strong id="metric-lopd-pendientes">0</strong>
+            </article>
+            <article class="metric-card warning clickable-card" role="button" tabindex="0" data-pending-list="profesionales">
+              <span>Profesionales incompletos</span>
+              <strong id="metric-profesionales-incompletos">0</strong>
+            </article>
+            <article class="metric-card warning clickable-card" role="button" tabindex="0" data-pending-list="pacientes-citar">
+              <span>Pacientes por citar</span>
+              <strong id="metric-pacientes-citar">0</strong>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel accent-panel">
+              <div class="panel-header">
+                <h2>Próximos pasos</h2>
+              </div>
+              <ol class="todo-list">
+                <li>Validar si el modelo de clientes/pacientes encaja contigo.</li>
+                <li>Conectar una base de datos real para guardar citas, horarios fijos y documentos.</li>
+                <li>Crear integración bidireccional con Google Calendar por profesional.</li>
+                <li>Guardar IDs de Google Calendar para citas puntuales y eventos recurrentes.</li>
+                <li>Preparar importación desde FileMaker.</li>
+                <li>Añadir asistente IA para resúmenes e informes.</li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section id="clientes" class="view users-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Clientes</h2>
+              <div class="panel-actions">
+                <span class="muted">Usuarios · Clientes y responsables de facturación</span>
+              </div>
+            </div>
+            <div id="clientes-list" class="card-list"></div>
+          </div>
+        </section>
+
+        <section id="clinicas" class="view admin-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Sedes</h2>
+              <div class="panel-actions">
+                <span class="muted">Administración · Personaliza los nombres reales de tus centros o clínicas</span>
+                <button class="secondary-button" id="show-new-clinic-form" type="button">Añadir nuevo centro</button>
+              </div>
+            </div>
+            <div id="clinicas-list" class="clinic-settings-list"></div>
+          </div>
+        </section>
+
+        <section id="pacientes" class="view users-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Pacientes</h2>
+              <div class="panel-actions">
+                <span class="muted">Usuarios · Pacientes y seguimiento asistencial</span>
+                <button class="secondary-button" id="add-patient-button" type="button">Nuevo registro</button>
+              </div>
+            </div>
+            <div id="pacientes-list" class="card-list"></div>
+          </div>
+        </section>
+
+        <section id="otros-contactos" class="view users-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Otros contactos</h2>
+              <div class="panel-actions">
+                <span class="muted">Usuarios · Contactos relacionados o agenda laboral independiente</span>
+                <button class="secondary-button" id="show-standalone-contact-form" type="button">Crear contacto independiente</button>
+              </div>
+            </div>
+            <form class="standalone-contact-form" id="standalone-contact-form" hidden>
+              <div class="form-grid compact-form-grid">
+                <label>
+                  Nombre
+                  <input name="nombre" type="text" placeholder="Nombre" />
+                </label>
+                <label>
+                  Apellidos
+                  <input name="apellidos" type="text" placeholder="Apellidos" />
+                </label>
+                <label>
+                  Relación / rol
+                  <input name="relacion" type="text" placeholder="Maestra, pediatra, familiar, profesional…" />
+                </label>
+                <label>
+                  Tipo
+                  <select name="tipo">
+                    <option>Contacto laboral</option>
+                    <option>Familiar</option>
+                    <option>Centro educativo</option>
+                    <option>Sanitario externo</option>
+                    <option>Profesional externo</option>
+                    <option>Servicios sociales</option>
+                    <option>Otro</option>
+                  </select>
+                </label>
+                <label>
+                  Email
+                  <input name="email" type="email" placeholder="correo@ejemplo.com" />
+                </label>
+                <label>
+                  Teléfono
+                  <input name="telefono" type="tel" placeholder="Teléfono" />
+                </label>
+                <label class="form-grid-wide">
+                  Notas
+                  <textarea name="notas" rows="2" placeholder="Notas sobre este contacto"></textarea>
+                </label>
+              </div>
+              <div class="detail-actions">
+                <button class="secondary-button" id="hide-standalone-contact-form" type="button">Cancelar</button>
+                <button class="secondary-button" type="submit">Crear contacto independiente</button>
+              </div>
+            </form>
+            <div id="otros-contactos-list" class="card-list"></div>
+          </div>
+        </section>
+
+        <section id="sesiones" class="view clinical-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Sesiones</h2>
+              <span class="muted">Clínica · Historial por paciente</span>
+            </div>
+            <div id="sesiones-list" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <section id="facturas" class="view admin-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Facturas</h2>
+              <span class="muted">Administración · Pagadas y pendientes</span>
+            </div>
+            <div id="facturas-list" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <section id="servicios" class="view admin-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Servicios y tarifas</h2>
+              <span class="muted">Administración · Catálogo de servicios</span>
+            </div>
+            <div class="empty-state">
+              <strong>Próxima pantalla</strong>
+              <p>Aquí colocaremos los servicios, precios, categorías, impuestos y tarifas que ahora tienes en FileMaker.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contabilidad" class="view admin-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Contabilidad</h2>
+              <span class="muted">Administración · Resumen económico</span>
+            </div>
+            <div class="empty-state">
+              <strong>Próxima pantalla</strong>
+              <p>Aquí podremos crear balances, ingresos, facturas pendientes, métodos de pago y exportaciones.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="objetivos" class="view clinical-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Objetivos</h2>
+              <span class="muted">Clínica · Objetivos generales y específicos</span>
+            </div>
+            <div class="empty-state">
+              <strong>Próxima pantalla</strong>
+              <p>Aquí unificaremos los objetivos generales, objetivos específicos y actividades relacionadas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="documentos" class="view clinical-view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Documentos</h2>
+              <span class="muted">Nueva alternativa a Archivo 1, Archivo 2, Archivo 3…</span>
+            </div>
+            <div id="documentos-list" class="card-list"></div>
+          </div>
+        </section>
+
+        <section id="ia" class="view">
+          <div class="chat-layout">
+            <article class="panel">
+              <div class="panel-header">
+                <h2>Asistente IA</h2>
+                <span class="muted">Maqueta inicial</span>
+              </div>
+              <div class="chat-box">
+                <div class="chat-message assistant">
+                  Hola. Cuando conectemos IA real, podré ayudarte a resumir sesiones, preparar informes o buscar información en lenguaje natural.
+                </div>
+                <div class="chat-message user">
+                  Resume las últimas sesiones de Laura Martín.
+                </div>
+                <div class="chat-message assistant">
+                  Ejemplo: Laura tiene seguimiento en Logopedia. Última sesión centrada en articulación y objetivos específicos. Pendiente revisar evolución en próxima sesión.
+                </div>
+              </div>
+              <form class="chat-form">
+                <input type="text" placeholder="Escribe una pregunta…" disabled />
+                <button type="button" disabled>Enviar</button>
+              </form>
+            </article>
+
+            <article class="panel accent-panel">
+              <h2>Ideas de IA</h2>
+              <ul class="todo-list">
+                <li>Resumen de paciente.</li>
+                <li>Borrador de informe clínico.</li>
+                <li>Búsqueda: “facturas sin pagar de este mes”.</li>
+                <li>Correos LOPD o recordatorios.</li>
+                <li>Preparar texto para familias o tutores.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="google-calendar" class="view">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Google Calendar</h2>
+              <div class="panel-actions">
+                <span class="muted">Vista completa de agenda por profesional</span>
+                <button type="button" class="secondary-button" id="show-google-settings">Configuración</button>
+              </div>
+            </div>
+            <div id="google-calendar-view" class="calendar-settings"></div>
+          </div>
+
+          <div class="panel google-settings-panel" id="google-calendar-settings-panel" hidden>
+            <div class="panel-header">
+              <h2>Configuración</h2>
+              <span class="muted">Credenciales, cuentas conectadas y sincronización</span>
+            </div>
+            <div id="google-calendar-settings" class="calendar-settings"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="detail-modal" id="client-detail-modal" aria-hidden="true">
+      <div class="detail-backdrop" data-close-detail></div>
+      <section class="detail-window" role="dialog" aria-modal="true" aria-labelledby="client-detail-title">
+        <button class="detail-close" type="button" data-close-detail aria-label="Cerrar ficha">×</button>
+        <div id="client-detail-content"></div>
+      </section>
+    </div>
+
+    <div class="document-preview-modal" id="document-preview-modal" aria-hidden="true">
+      <div class="document-preview-backdrop" data-close-document-preview></div>
+      <section class="document-preview-window" role="dialog" aria-modal="true" aria-labelledby="document-preview-title">
+        <header class="document-preview-header">
+          <div>
+            <p class="eyebrow">Vista previa del documento</p>
+            <h2 id="document-preview-title">Documento</h2>
+            <p id="document-preview-meta" class="muted"></p>
+          </div>
+          <button class="detail-close" type="button" data-close-document-preview aria-label="Cerrar vista previa">×</button>
+        </header>
+        <div id="document-preview-content" class="document-preview-content"></div>
+      </section>
+    </div>
+
+    <script src="./app.js?v=20260626-0001"></script>
+  </body>
+</html>
